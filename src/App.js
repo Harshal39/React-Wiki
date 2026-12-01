@@ -3,10 +3,14 @@ import "bootstrap/dist/js/bootstrap";
 import React, { useState, useEffect } from "react";
 import './App.css';
 import Card from "./components/Card/Card";
+import Search from "./components/Search/Search";
 
 function App() {
-  let api = `https://rickandmortyapi.com/api/character/?page=1`;
-
+  let[pageNumber,updatePageNumber] = useState(1); //Current Page Number
+  let[search,setSearch] = useState(""); //Search keywords
+  
+  let api = `https://rickandmortyapi.com/api/character/?page=${pageNumber}&name=${search}`;
+  
   //Storing Data in variable
   let[fetchedData, updatedFetchedData] = useState([]);
 
@@ -24,6 +28,7 @@ function App() {
   return (
    <div className="App">
     <h1 className="text-center mb-3">Characters</h1>
+    <Search setSearch={setSearch} updatePageNumber={updatePageNumber}/>
     <div className="container">
       <div className="row">
         Filter Component will be placed here.
