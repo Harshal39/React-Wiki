@@ -4,6 +4,7 @@ import React, { useState, useEffect } from "react";
 import './App.css';
 import Card from "./components/Card/Card";
 import Search from "./components/Search/Search";
+import Pagination from "./components/Pagination/Pagination";
 
 function App() {
   let[pageNumber,updatePageNumber] = useState(1); //Current Page Number
@@ -36,6 +37,7 @@ function App() {
           <div className="row">
             <Card results={results} />
           </div>
+           <Pagination info={info} pageNumber={pageNumber} updatePageNumber={updatePageNumber}/>
         </div>
       </div>
     </div>
