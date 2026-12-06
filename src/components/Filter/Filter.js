@@ -1,4 +1,3 @@
-import React from "react";
 import Gender from "./Category/Gender";
 import Species from "./Category/Species";
 import Status from "./Category/Status";
@@ -22,6 +21,7 @@ const Filter = ({pageNumber, updatePageNumber, updateStatus, updateGender, updat
         <div className="accordion" id="accordionExample">
             <Status updatePageNumber={updatePageNumber} updateStatus={updateStatus} />
             <Species updatePageNumber={updatePageNumber} updateSpecies={updateSpecies}/>
+            <Gender updatePageNumber={updatePageNumber} updateGender={updateGender}/>
         </div>
     </div>
    );
