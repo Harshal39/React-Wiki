@@ -21,6 +21,7 @@ const Filter = ({pageNumber, updatePageNumber, updateStatus, updateGender, updat
         </div>
         <div className="accordion" id="accordionExample">
             <Status updatePageNumber={updatePageNumber} updateStatus={updateStatus} />
+            <Species updatePageNumber={updatePageNumber} updateSpecies={updateSpecies}/>
         </div>
     </div>
    );
