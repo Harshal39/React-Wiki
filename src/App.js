@@ -6,8 +6,12 @@ import Card from "./components/Card/Card";
 import Search from "./components/Search/Search";
 import Pagination from "./components/Pagination/Pagination";
 import Filter from "./components/Filter/Filter";
+import Episodes from "./Pages/Episodes";
+import Location from "./Pages/Location";
+import Navbar from "./components/Navbar/Navbar";
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 
-function App() {
+const Home = () => {
   let [pageNumber, updatePageNumber] = useState(1); //Current Page Number
   let [search, setSearch] = useState(""); //Search keywords
   let [status, updateStatus] = useState(""); //Stores Status
@@ -58,6 +62,21 @@ function App() {
       </div>
     </div>
   );
+};
+function App() {
+  return (
+    <Router>
+      <div className="App">
+        <Navbar />
+      </div>
+       <Routes>
+      <Route path = "/" element = {<Home />} />
+      <Route path = "/episodes" element = {<Episodes />} />
+      <Route path = "/location" element = {<Location />} />
+      </Routes>
+    </Router>
+   
+  )
 }
 
 export default App;
